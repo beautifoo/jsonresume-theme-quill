@@ -171,7 +171,15 @@ describe('SectionCard — the main-column entry contract, one prop per test', ()
 		expect(addon.closest('.print\\:hidden')).not.toBeNull()
 	})
 
-	it('renders no heading without a title', () => {
+	it('renders the subtitle as the heading when there is no title', () => {
+		render(wrap(<SectionCard subtitle='Acme' />))
+
+		expect(screen.getByRole('heading', { level: 3 }).textContent).toContain(
+			'Acme',
+		)
+	})
+
+	it('renders no heading without a title or subtitle', () => {
 		render(wrap(<SectionCard location='Berlin' />))
 		expect(screen.queryByRole('heading', { level: 3 })).not.toBeInTheDocument()
 	})
