@@ -22,5 +22,6 @@ test('the A4 target previews the print target', async ({ page }) => {
 	// the preview document: the print palette's ink (.24) exists only in the
 	// print block of the compiled stylesheet
 	const srcDoc = await page.locator('iframe').first().getAttribute('srcdoc')
-	expect(srcDoc ?? '').toContain('oklch(.24 0 0)')
+	// Bun versions write the lightness differently: .24 or 24%
+	expect(srcDoc ?? '').toMatch(/oklch\((?:\.24|24%) 0 0\)/)
 })
