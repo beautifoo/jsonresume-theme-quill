@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.1.1](https://github.com/beautifoo/jsonresume-theme-quill/compare/v3.1.0...v3.1.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* show the organization when an entry has no title ([9732a54](https://github.com/beautifoo/jsonresume-theme-quill/commit/9732a548b31af2f34fd4deea8d45f15f0c199fc7))
+* **validate:** fail when the given file does not exist ([fc1c5f0](https://github.com/beautifoo/jsonresume-theme-quill/commit/fc1c5f0bede46824d1e139fa650d15e8ecf403ca))
+
 # [3.1.0](https://github.com/beautifoo/jsonresume-theme-quill/compare/v3.0.0...v3.1.0) (2026-11-24)
 
 
