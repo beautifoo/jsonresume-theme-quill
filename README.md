@@ -1,15 +1,17 @@
 # jsonresume-theme-quill
 
 A quiet, typographic [JSON Resume](https://jsonresume.org/) theme: one accent,
-a real type hierarchy, and a single embedded serif moment (the name). Built
+a real type hierarchy, and a single serif moment (the name). Built
 with Bun, TypeScript, React 19, and Tailwind CSS v4.
 
 Quill renders to two equal targets:
 
 - **Screen** — any viewport, light or dark (`prefers-color-scheme`), fully
-  self-contained (no CDN, no network, no webfont requests)
+  self-contained (no CDN, no webfont requests; only a `basics.image` web
+  address loads from the network)
 - **Print** — PDF from a 794px canvas (A4 at 96 dpi), always the light
-  palette, at a denser scale, with page-break-safe entries
+  palette, at a denser scale; sidebar entries and single highlights never
+  break across pages, main entries can
 
 ## Using it with resume-cli
 
@@ -23,9 +25,10 @@ resume serve --theme quill # live preview with reload
 ```
 
 The theme is a Node module exporting `render(resume) → html`; the
-published document carries inlined CSS and static markup — no client
-JavaScript, so it also renders in JS-disabled viewers. Duration strings
-("3 yrs 2 mos") are measured at export time and freeze with the file;
+published document carries inlined CSS, static markup and one small inline
+script that picks the light or dark scheme. Without JavaScript it still
+renders, in the light scheme. Duration strings
+("3 years, 2 months") are measured at export time and freeze with the file;
 re-export to refresh.
 
 ## Development
@@ -38,15 +41,15 @@ bun test           # bun test
 ```
 
 The compare page renders the theme's variants (default / monochrome)
-side by side for the same resume, with layout (single/double), scheme,
-and variant controls.
+side by side for the same resume, with target (screen/A4), layout
+(single/double), scheme, variant and language controls.
 
 ## Theming
 
 Everything is parameterized by `--quill-*` custom properties
 (see `src/styles/globals.css`): the **ink scale** (type hierarchy),
 one **accent**, **surface**, **line**, the layout columns, and the
-display face. Override them on any wrapper — or per resume:
+display face. Override them on any wrapper:
 
 ```css
 :root {
@@ -55,7 +58,11 @@ display face. Override them on any wrapper — or per resume:
 }
 ```
 
-The React API exposes the structural knobs:
+A resume document can also select the single-column layout itself, with
+`custom.quill.layout` set to `"single"`.
+
+In this repo, the `Resume` component exposes the structural knobs. The npm
+package does not export it:
 
 ```tsx
 <Resume resume={resume} layout="double" variant="default" />
@@ -79,11 +86,13 @@ Windows, but the role (one quiet serif moment, semi-bold ink) does not.
 
 ## Notes
 
-- Dates parse as local dates and format in the viewer's timezone;
+- Dates parse as local dates and format in the timezone of the machine that
+  exports the file;
   open-ended roles read `… – Present` (localized).
 - Work history groups by company regardless of contiguity and sorts
   reverse-chronologically.
-- Numbers in summaries and highlights are auto-bolded, so quantified
+- Numbers in the About text and in the summaries and highlights of main
+  column entries are auto-bolded, so quantified
   results stand out.
 
 ## License
