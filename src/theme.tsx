@@ -1,12 +1,12 @@
 /**
  * The published package's entry (ADR 0004): renders a resume document
  * to a fully self-contained Quill HTML document — stylesheet inlined,
- * markup static, no client JavaScript.
+ * markup static, one small inline script for the color scheme.
  *
  * resume-cli consumes this as `theme.render(resume) → html`: the
  * exported file opens as a static web page, puppeteer prints it to
  * PDF, and static parsers (`resume audit`'s cheerio) read the real
- * DOM. No client JS means nothing that can fail to hydrate.
+ * DOM. The markup does not hydrate, so nothing can fail there.
  *
  * The build also calls this to emit `dist/demo.html` — the same
  * string resume-cli will get, for a quick look.
@@ -37,7 +37,7 @@ function escapeHtml(value: string): string {
 
 /**
  * Render a resume document to a complete, self-contained HTML
- * document. Duration strings ("3 yrs 2 mos") are measured from the
+ * document. Duration strings ("3 years, 2 months") are measured from the
  * moment of rendering and freeze with the exported file — re-export
  * to refresh. (shortcut: static export freezes "now"; revisit if
  * real client interactivity ever lands)

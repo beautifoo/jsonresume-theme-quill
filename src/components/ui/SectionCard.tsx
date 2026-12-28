@@ -58,7 +58,7 @@ export const SectionCard: FC<SectionCardProps> = memo(
 		return (
 			<article className={cn(className)}>
 				<div className='flex flex-col gap-1 print:gap-0.5'>
-					{title && (
+					{(title || subtitle) && (
 						<div className='flex items-start justify-between gap-3 print:break-after-avoid'>
 							<h3 className='quill-entry-title min-w-0 flex-1'>
 								{title}

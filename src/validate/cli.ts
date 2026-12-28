@@ -47,8 +47,13 @@ export function checkResumeContract(path: string = 'resume.json'): void {
 // Checks resume.local.json when present (the resume you edit locally),
 // else the repo's demo resume. The build keeps its own demo check.
 if (import.meta.main) {
+	const [, , path] = process.argv
+	if (path != null && !existsSync(path)) {
+		console.error(`❌ ${path} does not exist`)
+		process.exit(1)
+	}
 	checkResumeContract(
-		process.argv[2] ??
+		path ??
 			(existsSync('resume.local.json') ? 'resume.local.json' : 'resume.json'),
 	)
 }
